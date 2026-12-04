@@ -17,7 +17,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>!function(h){h.classList.remove("no-js");h.classList.add("js");matchMedia("(prefers-reduced-motion: reduce)").matches||h.classList.add("motion")}(document.documentElement)</script>
@@ -37,7 +38,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="FableFlight home"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="#e8ecf2"/><path d="M9 26l7-7 7 7z" fill="#f5c518"/></svg>FableFlight</a>
+  <a class="logo" href="index.html" aria-label="FableFlight home"><img src="assets/icons/logo-64.png" width="30" height="30" alt="">FableFlight</a>
   <nav aria-label="Primary">
     <ul class="nav__links">
       <li><a href="index.html#flights">Flights</a></li>
@@ -181,25 +182,30 @@
     </section>
 
     <section class="block" aria-labelledby="who-title">
-      <h2 class="block__title" id="who-title">Contributors</h2>
+      <div class="block__head">
+        <h2 class="block__title" id="who-title">Contributors</h2>
+        <p>Seventeen people have worked on FableFlight. Commit counts are from GitHub on December 4, 2026; tags show the releases that credit each person.</p>
+      </div>
+      <ul class="who who--lead">
+        <li><a href="https://github.com/Rolandjg"><img src="https://github.com/Rolandjg.png?size=144" width="72" height="72" alt="" loading="lazy" decoding="async"><span class="who__name">Rolandjg</span><span class="who__count"><b>448</b> commits</span><span class="who__bar"><i style="width:100.0%"></i></span><span class="who__rel"><span>v1.0</span><span>v1.1</span><span>v1.2</span></span></a></li>
+        <li><a href="https://github.com/Aarav2709"><img src="https://github.com/Aarav2709.png?size=144" width="72" height="72" alt="" loading="lazy" decoding="async"><span class="who__name">Aarav2709</span><span class="who__count"><b>133</b> commits</span><span class="who__bar"><i style="width:29.7%"></i></span><span class="who__rel"><span>v1.0</span><span>v1.1</span><span>v1.2</span></span></a></li>
+        <li><a href="https://github.com/Danux-Be"><img src="https://github.com/Danux-Be.png?size=144" width="72" height="72" alt="" loading="lazy" decoding="async"><span class="who__name">Danux-Be</span><span class="who__count"><b>87</b> commits</span><span class="who__bar"><i style="width:19.4%"></i></span><span class="who__rel"><span>v1.0</span><span>v1.1</span><span>v1.2</span></span></a></li>
+        <li><a href="https://github.com/KJX469"><img src="https://github.com/KJX469.png?size=144" width="72" height="72" alt="" loading="lazy" decoding="async"><span class="who__name">KJX469</span><span class="who__count"><b>64</b> commits</span><span class="who__bar"><i style="width:14.3%"></i></span><span class="who__rel"><span>v1.2</span></span></a></li>
+      </ul>
       <ul class="who">
-        <li><a href="https://github.com/Rolandjg">Rolandjg</a></li>
-        <li><a href="https://github.com/Danux-Be">Danux-Be</a></li>
-        <li><a href="https://github.com/Atelloblue">Atelloblue</a></li>
-        <li><a href="https://github.com/Aarav2709">Aarav2709</a></li>
-        <li><a href="https://github.com/MLyte">MLyte</a></li>
-        <li><a href="https://github.com/markykim">markykim</a></li>
-        <li><a href="https://github.com/galatolofederico">galatolofederico</a></li>
-        <li><a href="https://github.com/jguerriere">jguerriere</a></li>
-        <li><a href="https://github.com/shane615">shane615</a></li>
-        <li><a href="https://github.com/SunnySkye">SunnySkye</a></li>
-        <li><a href="https://github.com/jneuveglise">jneuveglise</a></li>
-        <li><a href="https://github.com/MxtAppz">MxtAppz</a></li>
-        <li><a href="https://github.com/wisekss">wisekss</a></li>
-        <li><a href="https://github.com/KJX469">KJX469</a></li>
-        <li><a href="https://github.com/gitbensons">gitbensons</a></li>
-        <li><a href="https://github.com/1800alex">1800alex</a></li>
-        <li><a href="https://github.com/benjamin-von-mossner">benjamin-von-mossner</a></li>
+        <li><a href="https://github.com/Atelloblue"><img src="https://github.com/Atelloblue.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">Atelloblue</span><span class="who__count"><b>28</b> commits</span><span class="who__bar"><i style="width:6.2%"></i></span><span class="who__rel"><span>v1.0</span><span>v1.1</span><span>v1.2</span></span></a></li>
+        <li><a href="https://github.com/galatolofederico"><img src="https://github.com/galatolofederico.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">galatolofederico</span><span class="who__count"><b>6</b> commits</span><span class="who__bar"><i style="width:1.3%"></i></span><span class="who__rel"><span>v1.0</span></span></a></li>
+        <li><a href="https://github.com/markykim"><img src="https://github.com/markykim.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">markykim</span><span class="who__count"><b>4</b> commits</span><span class="who__bar"><i style="width:0.9%"></i></span><span class="who__rel"><span>v1.0</span></span></a></li>
+        <li><a href="https://github.com/wisekss"><img src="https://github.com/wisekss.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">wisekss</span><span class="who__count"><b>4</b> commits</span><span class="who__bar"><i style="width:0.9%"></i></span><span class="who__rel"><span>v1.1</span></span></a></li>
+        <li><a href="https://github.com/MLyte"><img src="https://github.com/MLyte.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">MLyte</span><span class="who__count"><b>3</b> commits</span><span class="who__bar"><i style="width:0.8%"></i></span><span class="who__rel"><span>v1.0</span><span>v1.1</span></span></a></li>
+        <li><a href="https://github.com/1800alex"><img src="https://github.com/1800alex.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">1800alex</span><span class="who__count"><b>2</b> commits</span><span class="who__bar"><i style="width:0.8%"></i></span><span class="who__rel"><span>v1.2</span></span></a></li>
+        <li><a href="https://github.com/MxtAppz"><img src="https://github.com/MxtAppz.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">MxtAppz</span><span class="who__count"><b>2</b> commits</span><span class="who__bar"><i style="width:0.8%"></i></span><span class="who__rel"><span>v1.0</span></span></a></li>
+        <li><a href="https://github.com/shane615"><img src="https://github.com/shane615.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">shane615</span><span class="who__count"><b>2</b> commits</span><span class="who__bar"><i style="width:0.8%"></i></span><span class="who__rel"><span>v1.0</span></span></a></li>
+        <li><a href="https://github.com/benjamin-von-mossner"><img src="https://github.com/benjamin-von-mossner.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">benjamin-von-mossner</span><span class="who__count"><b>1</b> commit</span><span class="who__bar"><i style="width:0.8%"></i></span></a></li>
+        <li><a href="https://github.com/SunnySkye"><img src="https://github.com/SunnySkye.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">SunnySkye</span><span class="who__count"><b>1</b> commit</span><span class="who__bar"><i style="width:0.8%"></i></span><span class="who__rel"><span>v1.0</span></span></a></li>
+        <li><a href="https://github.com/jguerriere"><img src="https://github.com/jguerriere.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">jguerriere</span><span class="who__count">Credited in release notes</span><span class="who__bar"></span><span class="who__rel"><span>v1.0</span><span>v1.2</span></span></a></li>
+        <li><a href="https://github.com/jneuveglise"><img src="https://github.com/jneuveglise.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">jneuveglise</span><span class="who__count">Credited in release notes</span><span class="who__bar"></span><span class="who__rel"><span>v1.0</span></span></a></li>
+        <li><a href="https://github.com/gitbensons"><img src="https://github.com/gitbensons.png?size=96" width="48" height="48" alt="" loading="lazy" decoding="async"><span class="who__name">gitbensons</span><span class="who__count">Credited in release notes</span><span class="who__bar"></span><span class="who__rel"><span>v1.2</span></span></a></li>
       </ul>
     </section>
   </div>
@@ -218,7 +224,7 @@
     <div class="strip strip--a"><div class="strip__track"><div class="strip__group"><span>FableFlight</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>Fly the real world</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>Open source</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>Written in Rust</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>v1.2.0 out now</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg></div></div></div>
   </div>
   <div class="wrap foot__bottom">
-    <a class="credit" href="https://github.com/Aarav2709"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Website by <b>Aarav2709</b></span></a>
+    <a class="credit" href="https://github.com/Aarav2709" aria-label="Aarav2709 on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><b>@Aarav2709</b></a>
     <p>Imagery © Airbus. Elevation: Mapzen and AWS Terrain Tiles. Buildings, roads, land cover and water © OpenStreetMap contributors, OpenFreeMap and OpenMapTiles. Night lights: NASA Black Marble.</p>
     <ul class="foot__links">
       <li><a href="https://github.com/FableFlightTeam/FableFlight">GitHub</a></li>

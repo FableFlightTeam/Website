@@ -103,7 +103,7 @@ html.lenis, html.lenis body { height: auto; }
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
   font: 700 1.3rem/1 var(--f-display); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
 }
-.logo svg { width: 26px; height: 26px; }
+.logo img { width: 30px; height: 30px; }
 
 .nav__links { display: flex; gap: clamp(14px, 2.2vw, 34px); list-style: none; }
 .nav__links a {

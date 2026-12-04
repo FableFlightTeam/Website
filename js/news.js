@@ -12,6 +12,10 @@ FF.page(({ $, $$, reduced }) => {
     gsap.fromTo(media, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.feat', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
+  $$('.who').forEach((list) => {
+    gsap.from($$('.who__bar i', list), { scaleX: 0, duration: 1.2, stagger: 0.05, ease: 'expo.out', scrollTrigger: { trigger: list, start: 'top 85%' } });
+  });
+
   // details can't animate height natively, so take over the toggle
   $$('details.post').forEach((post) => {
     const summary = $('summary', post);

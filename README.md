@@ -10,6 +10,7 @@ Plain HTML, CSS and JavaScript with [GSAP](https://gsap.com) (ScrollTrigger, Spl
 index.html            home: hero HUD, flights, world layers, v1.2.0, download
 news.html             /news: release notes, release log, contributors
 404.html              page not found (served by Vercel for unknown routes)
+favicon.ico           launcher icon for browsers that ask for /favicon.ico
 css/
   base.css            tokens, reset, nav, menu, buttons, footer
   home.css            home sections
@@ -21,7 +22,7 @@ js/
   vendor/             gsap 3.15.1, ScrollTrigger, SplitText, lenis 1.3.30
 assets/
   img/                photos as AVIF, WebP and JPEG at 960px and full size, og.jpg
-  icons/              favicon.svg, apple-touch-icon, manifest icons
+  icons/              game launcher icon: favicon, nav logo, app icons
 archive/              the original single-file build (not deployed)
 vercel.json           clean URLs (/news), caching and security headers
 ```
