@@ -209,8 +209,7 @@ html.lenis, html.lenis body { height: auto; }
 .credit b { color: var(--accent); font-weight: 600; transition: color 0.25s; }
 .credit:hover { background: var(--accent); color: var(--on-accent); }
 .credit:hover b { color: inherit; }
-.credit--minor { min-height: 44px; padding: 0 18px 0 14px; gap: 10px; border-color: var(--line-strong); font-size: 0.9rem; }
-.credit--minor svg { width: 20px; height: 20px; }
+.credit--minor { border-color: var(--line-strong); }
 .credit--minor b { color: var(--cloud); }
 .credit--minor span { color: var(--haze); transition: color 0.25s; }
 .credit--minor:hover { background: var(--raised); color: var(--cloud); border-color: var(--cloud); }

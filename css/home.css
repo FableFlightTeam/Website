@@ -125,12 +125,12 @@
   box-shadow: 0 40px 80px -36px rgb(0 0 0 / 0.9);
 }
 .lens picture, .lens > picture img { width: 100%; height: 100%; }
-.lens > picture img { object-fit: cover; object-position: 32% 50%; transform: scale(1.04); transition: filter 0.9s var(--ease-out); }
-.lens[data-mode="terrain"] > picture img { filter: grayscale(1) contrast(1.3) brightness(0.6); }
-.lens[data-mode="roads"] > picture img { filter: grayscale(0.85) brightness(0.36) contrast(1.15); }
-.lens[data-mode="night"] > picture img { filter: grayscale(0.6) brightness(0.16) contrast(1.4); }
-.lens[data-mode="skies"] > picture img { filter: brightness(1.05) saturate(1.2) contrast(1.05); }
-.lens[data-mode="weather"] > picture img { filter: saturate(0.5) brightness(0.76); }
+/* every mode uses the same filter functions in the same order, or the browser can't animate between them */
+.lens > picture img { object-fit: cover; object-position: 32% 50%; transform: scale(1.04); filter: grayscale(0) brightness(1) contrast(1) saturate(1); transition: filter 0.9s var(--ease-out); }
+.lens[data-mode="terrain"] > picture img { filter: grayscale(1) brightness(0.6) contrast(1.3) saturate(1); }
+.lens[data-mode="roads"] > picture img { filter: grayscale(0.85) brightness(0.36) contrast(1.15) saturate(1); }
+.lens[data-mode="night"] > picture img { filter: grayscale(0.6) brightness(0.16) contrast(1.4) saturate(1); }
+.lens[data-mode="weather"] > picture img { filter: grayscale(0) brightness(0.76) contrast(1) saturate(0.5); }
 
 .fx { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s var(--ease-out); }
 .fx canvas, .fx svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -138,7 +138,6 @@
 .lens[data-mode="imagery"] .fx--tiles,
 .lens[data-mode="roads"] .fx--roads,
 .lens[data-mode="night"] .fx--night,
-.lens[data-mode="skies"] .fx--skies,
 .lens[data-mode="weather"] .fx--weather { opacity: 1; }
 .fx--tiles { display: grid; grid-template-columns: repeat(var(--cols, 6), 1fr); }
 .fx--tiles i { position: relative; border: 0.5px solid rgb(232 236 242 / 0.16); }
@@ -146,13 +145,6 @@
 .fx--roads path { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
 .fx--roads rect { fill: rgb(245 197 24 / 0.75); }
 .fx--night { background: radial-gradient(120% 80% at 50% 110%, oklch(32% 0.06 255 / 0.5), transparent 70%); }
-.fx--skies {
-  mix-blend-mode: soft-light;
-  background: linear-gradient(115deg, transparent 30%, oklch(88% 0.11 70 / 0.9) 50%, transparent 70%);
-  background-size: 300% 100%;
-  animation: ff-sweep 8s ease-in-out infinite;
-}
-@keyframes ff-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .blip { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; color: var(--accent); font: 400 10px/1 var(--f-data); }
 .blip::before { content: ""; width: 9px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .lens__hud {
@@ -235,7 +227,7 @@
   .release__list { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
-  .world__intro, .release__head, .download__grid { grid-template-columns: 1fr; }
+  .world__intro, .release__head, .download__grid { grid-template-columns: minmax(0, 1fr); }
   .release__head .lead { justify-self: start; }
   .rail { display: none; }
   .layers { grid-template-columns: 1fr; gap: 0; }
