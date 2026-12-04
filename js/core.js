@@ -61,14 +61,19 @@
 
   const nav = $('#nav');
   let lastY = scrollY;
+  let travel = 0;
   const onScroll = () => {
     const y = FF.lenis ? FF.lenis.scroll : scrollY;
-    nav.classList.toggle('is-solid', y > 40);
-    if (!h.classList.contains('menu-open') && !nav.contains(d.activeElement)) {
-      nav.classList.toggle('is-hidden', y > innerHeight * 0.6 && y > lastY + 2);
-      if (y < lastY - 2) nav.classList.remove('is-hidden');
-    }
+    const dy = y - lastY;
     lastY = y;
+    nav.classList.toggle('is-solid', y > 40);
+    if (h.classList.contains('menu-open') || nav.contains(d.activeElement)) return;
+    // count distance in one direction so smooth scroll tails don't flicker it
+    if (dy && Math.sign(dy) !== Math.sign(travel)) travel = 0;
+    travel += dy;
+    if (y < innerHeight * 0.5) nav.classList.remove('is-hidden');
+    else if (travel > 12) nav.classList.add('is-hidden');
+    else if (travel < -80) nav.classList.remove('is-hidden');
   };
   if (FF.lenis) FF.lenis.on('scroll', onScroll);
   else addEventListener('scroll', onScroll, { passive: true });
@@ -106,9 +111,42 @@
     if (logo) logo.focus({ preventScroll: true });
   }));
 
+  function setupStrips() {
+    const wrap = $('.strips');
+    if (!wrap) return;
+    const tweens = $$('.strip', wrap).map((strip, i) => {
+      const track = $('.strip__track', strip);
+      const group = $('.strip__group', strip);
+      const w = group.offsetWidth;
+      // repeat the group so the loop never shows its end
+      while (track.children.length * w < strip.offsetWidth + w) track.append(group.cloneNode(true));
+      if (!hasGsap || reduced) return null;
+      const [from, to] = i % 2 ? [-w, 0] : [0, -w];
+      return gsap.fromTo(track, { x: from }, { x: to, duration: w / 70, ease: 'none', repeat: -1, paused: true });
+    }).filter(Boolean);
+    if (!tweens.length) return;
+
+    let boost = 0;
+    const st = ScrollTrigger.create({
+      trigger: wrap,
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: (s) => tweens.forEach((t) => (s.isActive ? t.play() : t.pause())),
+      onUpdate: (s) => { boost = Math.min(Math.abs(s.getVelocity()) / 250, 6); },
+    });
+    if (st.isActive) tweens.forEach((t) => t.play());
+    // scrolling speeds the strips up, then they ease back
+    gsap.ticker.add(() => {
+      if (boost < 0.01) return;
+      boost *= 0.93;
+      tweens.forEach((t) => t.timeScale(1 + boost));
+    });
+  }
+
   async function start() {
     if (d.fonts && d.fonts.ready) await Promise.race([d.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
     pages.forEach((fn) => { try { fn(FF); } catch (err) { console.error(err); } });
+    setupStrips();
     if (!hasGsap) return;
 
     $$('.nav__links a[href*="#"]').forEach((a) => {

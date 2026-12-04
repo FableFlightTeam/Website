@@ -14,26 +14,11 @@ FF.page(({ $, $$, reduced, finePointer }) => {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   const gauss = (r) => Math.sqrt(-2 * Math.log(r() || 1e-6)) * Math.cos(2 * Math.PI * r());
-  const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
   const hero = $('.hero');
   if (hero) {
-    const tape = $('.hud__tape', hero);
-    const track = $('.hud__track', hero);
     const pitchG = $('.hud__pitch', hero);
     const bankG = $('.hud__bank', hero);
-    const out = { hdg: $('[data-hud="hdg"]', hero), alt: $('[data-hud="alt"]', hero), spd: $('[data-hud="spd"]', hero) };
-
-    const PX = 7;
-    const card = { 0: 'N', 90: 'E', 180: 'S', 270: 'W' };
-    let html = '';
-    for (let deg = 0; deg <= 720; deg += 5) {
-      const n = deg % 360;
-      const major = n % 30 === 0;
-      html += `<span class="${major ? 'maj' : ''}" style="left:${deg * PX}px">${major ? `<b>${card[n] || String(n / 10).padStart(2, '0')}</b>` : ''}</span>`;
-    }
-    track.innerHTML = html;
-
     const K = 7;
     pitchG.append(svgEl('path', { d: 'M-190 0H-34M34 0H190' }));
     [-20, -15, -10, -5, 5, 10, 15, 20].forEach((p) => {
@@ -54,15 +39,13 @@ FF.page(({ $, $$, reduced, finePointer }) => {
       bankG.append(svgEl('line', { x1: 152 * Math.sin(r), y1: -152 * Math.cos(r), x2: (152 + len) * Math.sin(r), y2: -(152 + len) * Math.cos(r), opacity: 0.8 }));
     });
 
-    const target = { roll: 0, pitch: 0, drift: 0 };
-    const state = { roll: 0, pitch: 0, drift: 0 };
-    let last = {};
+    const target = { roll: 0, pitch: 0 };
+    const state = { roll: 0, pitch: 0 };
     if (finePointer && !reduced) {
       addEventListener('pointermove', (e) => {
         const nx = e.clientX / innerWidth - 0.5;
         target.roll = nx * -16;
         target.pitch = (e.clientY / innerHeight - 0.5) * -6;
-        target.drift = nx * 8;
       }, { passive: true });
     }
 
@@ -75,11 +58,6 @@ FF.page(({ $, $$, reduced, finePointer }) => {
       const pitch = state.pitch + Math.min(y / 70, 14) + (reduced ? 0 : Math.sin(t * 0.45) * 0.6);
       pitchG.setAttribute('transform', `rotate(${roll.toFixed(2)}) translate(0 ${(pitch * K).toFixed(1)})`);
       bankG.setAttribute('transform', `rotate(${roll.toFixed(2)})`);
-      const n = (((274 + y / 12 + state.drift) % 360) + 360) % 360;
-      track.style.transform = `translate3d(${(tape.clientWidth / 2 - (n + 360) * PX).toFixed(1)}px,0,0)`;
-      const vals = { hdg: String(Math.round(n) % 360).padStart(3, '0'), alt: fmt(11800 + y * 6), spd: String(Math.round(312 + y / 18)) };
-      for (const key in vals) if (vals[key] !== last[key]) out[key].textContent = vals[key];
-      last = vals;
     };
 
     if (!hasGsap || reduced) render();
@@ -251,7 +229,7 @@ FF.page(({ $, $$, reduced, finePointer }) => {
             case 10: seg(T(), R()); seg(Lf(), B()); break;
           }
         }
-        ctx.strokeStyle = major ? 'rgba(239,181,130,.95)' : 'rgba(239,181,130,.42)';
+        ctx.strokeStyle = major ? 'rgba(245,197,24,.95)' : 'rgba(245,197,24,.42)';
         ctx.lineWidth = major ? 1.2 : 0.7;
         ctx.stroke();
       }
@@ -416,75 +394,6 @@ FF.page(({ $, $$, reduced, finePointer }) => {
       layers.forEach((l, i) => ScrollTrigger.create({ trigger: l, start: 'top 62%', end: 'bottom 62%', onToggle: (s) => s.isActive && setMode(i) }));
     }
     if (finePointer) layers.forEach((l, i) => l.addEventListener('pointerenter', () => setMode(i)));
-  }
-
-  const roster = $('.roster');
-  if (roster) {
-    const radios = $$('[role="radio"]', roster);
-    const plane = $('.stage__plane');
-    const img = $('[data-stage-img]');
-    const nameEl = $('[data-stage-name]');
-    const catEl = $('[data-stage-cat]');
-    const noteEl = $('[data-stage-note]');
-    const src = (b) => `/assets/aircraft/${b.dataset.ac}.webp`;
-    let current = radios.find((b) => b.getAttribute('aria-checked') === 'true') || radios[0];
-    let busy = null;
-
-    radios.forEach((b) => b.setAttribute('tabindex', b === current ? '0' : '-1'));
-
-    // preload the renders once the hangar is near
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      radios.forEach((b) => { const i = new Image(); i.src = src(b); });
-      io.disconnect();
-    }, { rootMargin: '600px 0px' });
-    io.observe(roster);
-
-    const show = (b) => {
-      img.src = src(b);
-      nameEl.textContent = b.textContent.trim();
-      catEl.textContent = $('h3', b.closest('.roster__group')).textContent;
-      noteEl.textContent = b.dataset.note || '';
-    };
-
-    const select = (b, focus) => {
-      if (focus) b.focus();
-      if (b === current) return;
-      current.setAttribute('aria-checked', 'false');
-      current.setAttribute('tabindex', '-1');
-      b.setAttribute('aria-checked', 'true');
-      b.setAttribute('tabindex', '0');
-      current = b;
-      if (!hasGsap || reduced) return show(b);
-      if (busy) busy.kill();
-      const next = new Image();
-      next.src = src(b);
-      busy = gsap.timeline()
-        .to(img, { xPercent: -14, autoAlpha: 0, duration: 0.28, ease: 'power2.in' })
-        .add(() => {
-          const go = () => {
-            show(b);
-            gsap.fromTo(img, { xPercent: 18, yPercent: 4, rotation: -2, autoAlpha: 0 }, { xPercent: 0, yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.9, ease: 'expo.out' });
-          };
-          (next.decode ? next.decode() : Promise.resolve()).then(go, go);
-        });
-    };
-
-    radios.forEach((b) => b.addEventListener('click', () => select(b)));
-    roster.addEventListener('keydown', (e) => {
-      const i = radios.indexOf(d.activeElement);
-      if (i < 0) return;
-      const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-      let n = null;
-      if (e.key in keys) n = (i + keys[e.key] + radios.length) % radios.length;
-      if (e.key === 'Home') n = 0;
-      if (e.key === 'End') n = radios.length - 1;
-      if (n === null) return;
-      e.preventDefault();
-      select(radios[n], true);
-    });
-
-    if (hasGsap && !reduced) gsap.to(plane, { y: -8, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   }
 
   const files = $$('.files li');

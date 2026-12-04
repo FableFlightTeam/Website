@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>News | FableFlight</title>
 <meta name="description" content="Release notes from FableFlight, the open-source flight simulator written in Rust. v1.2.0 brings career mode, VR, voiced ATC, a living world and four new aircraft.">
+<meta name="author" content="Aarav2709">
 <link rel="canonical" href="https://fableflight.vercel.app/news">
-<meta name="theme-color" content="#0e0d0c">
+<meta name="theme-color" content="#080b10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FableFlight">
 <meta property="og:title" content="News | FableFlight">
@@ -16,38 +17,37 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <script>!function(h){h.classList.remove("no-js");h.classList.add("js");matchMedia("(prefers-reduced-motion: reduce)").matches||h.classList.add("motion")}(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&family=B612:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/news.css">
-<script defer src="/js/vendor/gsap.min.js"></script>
-<script defer src="/js/vendor/ScrollTrigger.min.js"></script>
-<script defer src="/js/vendor/SplitText.min.js"></script>
-<script defer src="/js/vendor/lenis.min.js"></script>
-<script defer src="/js/core.js"></script>
-<script defer src="/js/news.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/news.css">
+<script defer src="js/vendor/gsap.min.js"></script>
+<script defer src="js/vendor/ScrollTrigger.min.js"></script>
+<script defer src="js/vendor/SplitText.min.js"></script>
+<script defer src="js/vendor/lenis.min.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/news.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <a class="logo" href="/" aria-label="FableFlight home"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="#f2f1ee"/><path d="M9 26l7-7 7 7z" fill="#efb582"/></svg>FableFlight</a>
+  <a class="logo" href="index.html" aria-label="FableFlight home"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="#e8ecf2"/><path d="M9 26l7-7 7 7z" fill="#f5c518"/></svg>FableFlight</a>
   <nav aria-label="Primary">
     <ul class="nav__links">
-      <li><a href="/#flights">Flights</a></li>
-      <li><a href="/#world">World</a></li>
-      <li><a href="/#hangar">Aircraft</a></li>
-      <li><a href="/#download">Download</a></li>
-      <li><a href="/news" aria-current="page">News</a></li>
+      <li><a href="index.html#flights">Flights</a></li>
+      <li><a href="index.html#world">World</a></li>
+      <li><a href="index.html#download">Download</a></li>
+      <li><a href="news.html" aria-current="page">News</a></li>
     </ul>
   </nav>
   <div class="nav__end">
-    <a class="btn btn--light btn--sm" href="https://github.com/FableFlightTeam/FableFlight">GitHub</a>
+    <a class="btn btn--ghost btn--sm" href="https://github.com/FableFlightTeam/FableFlight">GitHub</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
   </div>
 </header>
@@ -55,11 +55,10 @@
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
     <ul>
-      <li><a href="/#flights">Flights</a></li>
-      <li><a href="/#world">World</a></li>
-      <li><a href="/#hangar">Aircraft</a></li>
-      <li><a href="/#download">Download</a></li>
-      <li><a href="/news" aria-current="page">News</a></li>
+      <li><a href="index.html#flights">Flights</a></li>
+      <li><a href="index.html#world">World</a></li>
+      <li><a href="index.html#download">Download</a></li>
+      <li><a href="news.html" aria-current="page">News</a></li>
     </ul>
   </nav>
   <div class="menu__foot"><span>Open source, written in Rust.</span><a class="btn btn--light btn--sm" href="https://github.com/FableFlightTeam/FableFlight">GitHub</a></div>
@@ -69,22 +68,22 @@
   <header class="news-hero wrap">
     <h1 class="news-hero__title">News</h1>
     <p class="lead">Release notes and development updates from FableFlight, tracked from the GitHub repository.</p>
-    <p class="news-hero__meta">Latest release <a href="#v1-2-0">v1.2.0</a>, December 3, 2026. <a href="/#download">Download it</a></p>
+    <p class="news-hero__meta">Latest release <a href="#v1-2-0">v1.2.0</a>, December 3, 2026. <a href="index.html#download">Download it</a></p>
   </header>
 
   <div class="wrap">
     <article class="feat" aria-labelledby="feat-title">
       <div class="feat__media"><picture>
-        <source type="image/avif" srcset="/assets/img/forest-dusk-960.avif 960w, /assets/img/forest-dusk.avif 1600w" sizes="(max-width: 1400px) 100vw, 1320px">
-        <source type="image/webp" srcset="/assets/img/forest-dusk-960.webp 960w, /assets/img/forest-dusk.webp 1600w" sizes="(max-width: 1400px) 100vw, 1320px">
-        <img src="/assets/img/forest-dusk.jpg" srcset="/assets/img/forest-dusk-960.jpg 960w, /assets/img/forest-dusk.jpg 1600w" sizes="(max-width: 1400px) 100vw, 1320px" width="1600" height="900" alt="A Cessna over forest at dusk" decoding="async">
+        <source type="image/avif" srcset="assets/img/forest-dusk-960.avif 960w, assets/img/forest-dusk.avif 1600w" sizes="(max-width: 1400px) 100vw, 1320px">
+        <source type="image/webp" srcset="assets/img/forest-dusk-960.webp 960w, assets/img/forest-dusk.webp 1600w" sizes="(max-width: 1400px) 100vw, 1320px">
+        <img src="assets/img/forest-dusk.jpg" srcset="assets/img/forest-dusk-960.jpg 960w, assets/img/forest-dusk.jpg 1600w" sizes="(max-width: 1400px) 100vw, 1320px" width="1600" height="900" alt="A Cessna over forest at dusk" decoding="async">
       </picture></div>
       <div class="feat__body">
         <h2 id="feat-title">v1.2.0: career mode, VR, a living world and voiced ATC</h2>
         <p class="feat__meta"><time datetime="2026-12-03">December 3, 2026</time> · 52 pull requests · 8 contributors</p>
         <p>A career mode, OpenXR VR, a rewritten flight model, air traffic control you can talk to, a living world with traffic, wildlife and seasons, and four new aircraft.</p>
         <div class="btn-row">
-          <a class="btn btn--light" href="/#download">Download v1.2.0</a>
+          <a class="btn btn--light" href="index.html#download">Download v1.2.0</a>
           <a class="btn btn--ghost" href="https://github.com/FableFlightTeam/FableFlight/releases/tag/v1.2.0">Release on GitHub</a>
         </div>
       </div>
@@ -210,16 +209,20 @@
   <div class="wrap foot__top">
     <h2 class="h2">Cleared for takeoff.</h2>
     <div class="btn-row">
-      <a class="btn btn--light" href="/#download">Download v1.2.0</a>
-      <a class="btn btn--ghost" href="/">Back to the hangar</a>
+      <a class="btn btn--light" href="index.html#download">Download v1.2.0</a>
+      <a class="btn btn--ghost" href="index.html">Back to the home page</a>
     </div>
   </div>
-  <div class="wrap foot__mark" aria-hidden="true">Fable<b>Flight</b></div>
+  <div class="strips" aria-hidden="true">
+    <div class="strip strip--b"><div class="strip__track"><div class="strip__group"><span>Cleared for takeoff</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span class="strip__ghost">Voiced ATC</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>Live weather</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span class="strip__ghost">Career mode</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>OpenXR VR</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span class="strip__ghost">Real terrain</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg></div></div></div>
+    <div class="strip strip--a"><div class="strip__track"><div class="strip__group"><span>FableFlight</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>Fly the real world</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>Open source</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>Written in Rust</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg><span>v1.2.0 out now</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="currentColor"/><path class="strip__dot" d="M9 26l7-7 7 7z"/></svg></div></div></div>
+  </div>
   <div class="wrap foot__bottom">
-    <p>FableFlight was created by Claude Fable 5.2 and Opus 5.5. Imagery © Airbus. Elevation: Mapzen and AWS Terrain Tiles. Buildings, roads, land cover and water © OpenStreetMap contributors, OpenFreeMap and OpenMapTiles. Night lights: NASA Black Marble.</p>
+    <a class="credit" href="https://github.com/Aarav2709"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Website by <b>Aarav2709</b></span></a>
+    <p>Imagery © Airbus. Elevation: Mapzen and AWS Terrain Tiles. Buildings, roads, land cover and water © OpenStreetMap contributors, OpenFreeMap and OpenMapTiles. Night lights: NASA Black Marble.</p>
     <ul class="foot__links">
       <li><a href="https://github.com/FableFlightTeam/FableFlight">GitHub</a></li>
-      <li><a href="/">Home</a></li>
+      <li><a href="index.html">Home</a></li>
       <li><button type="button" data-top>Back to top</button></li>
     </ul>
   </div>

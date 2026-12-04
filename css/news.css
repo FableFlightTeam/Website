@@ -4,13 +4,13 @@
 .news-hero__title {
   margin-left: -0.04em;
   font-size: clamp(4.4rem, 13vw, 9.4rem);
-  font-weight: 700; font-stretch: 78%;
-  line-height: 0.84; letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 0.84;
 }
 .news-hero .lead { max-width: 32em; margin-top: clamp(20px, 2.6vw, 32px); }
 .news-hero__meta { margin-top: 10px; color: var(--haze); }
 .news-hero__meta a { color: var(--cloud); }
-.news-hero__meta a:hover { color: var(--sun); }
+.news-hero__meta a:hover { color: var(--accent); }
 
 .feat {
   position: relative; isolation: isolate;
@@ -19,19 +19,19 @@
   margin-top: clamp(56px, 8vw, 100px);
   padding: clamp(24px, 4vw, 56px);
   overflow: hidden; border-radius: var(--radius);
-  box-shadow: 0 40px 80px -36px oklch(0% 0 0 / 0.9);
+  box-shadow: 0 40px 80px -36px rgb(0 0 0 / 0.9);
 }
 .feat__media { position: absolute; inset: -10% 0; z-index: -2; }
 .feat__media picture, .feat__media img { width: 100%; height: 100%; }
 .feat__media img { object-fit: cover; object-position: 60% 50%; }
-.feat::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, oklch(15.5% 0.004 70 / 0.94), oklch(15.5% 0.004 70 / 0.1) 75%); }
+.feat::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(8 11 16 / 0.94), rgb(8 11 16 / 0.1) 75%); }
 .feat__body { max-width: 40em; }
-.feat h2 { font-size: clamp(2.2rem, 4.8vw, 4.4rem); font-stretch: 80%; letter-spacing: -0.025em; line-height: 0.96; }
-.feat__meta { margin: 14px 0 16px; color: var(--sun); }
+.feat h2 { font-size: clamp(2.2rem, 4.8vw, 4.4rem); line-height: 0.96; }
+.feat__meta { margin: 14px 0 16px; color: var(--accent); }
 .feat__body > p:not(.feat__meta) { max-width: 50ch; color: var(--mist); }
 .feat .btn-row { margin-top: 28px; }
 
-.block__title { margin-bottom: 26px; font-size: clamp(1.9rem, 3.6vw, 3rem); font-stretch: 82%; letter-spacing: -0.02em; }
+.block__title { margin-bottom: 26px; font-size: clamp(1.9rem, 3.6vw, 3rem); }
 .posts { margin-top: clamp(80px, 10vw, 130px); }
 .post { border-top: 1px solid var(--line); }
 .post:last-child { border-bottom: 1px solid var(--line); }
@@ -43,9 +43,9 @@
 .post summary::-webkit-details-marker { display: none; }
 .post time { padding-top: 0.35em; color: var(--haze); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .post__head { display: block; }
-.post__title { display: block; font: 600 var(--step-h3)/1.1 var(--f-display); font-stretch: 86%; letter-spacing: -0.02em; text-wrap: balance; }
+.post__title { display: block; font: 600 var(--step-h3)/1.15 var(--f-body); text-wrap: balance; }
 .post__sub { display: block; margin-top: 8px; color: var(--haze); }
-.post summary:hover .post__title { color: var(--sun); }
+.post summary:hover .post__title { color: var(--accent); }
 .post__toggle {
   position: relative; width: 44px; height: 44px;
   border: 1px solid var(--line-strong); border-radius: 50%;
@@ -56,13 +56,13 @@
   background: var(--cloud); transition: transform 0.4s var(--ease-out);
 }
 .post__toggle::after { transform: rotate(90deg); }
-.post[open] .post__toggle { border-color: var(--sun); }
+.post[open] .post__toggle { border-color: var(--accent); }
 .post[open] .post__toggle::after { transform: rotate(0deg); }
-.post summary:hover .post__toggle { border-color: var(--sun); }
+.post summary:hover .post__toggle { border-color: var(--accent); }
 .post__body { overflow: hidden; }
 .post__body ul { margin: 0 0 32px calc(9rem + 20px); padding-left: 18px; max-width: 54ch; color: var(--mist); }
 .post__body li { margin: 9px 0; padding-left: 4px; }
-.post__body li::marker { color: var(--sun); }
+.post__body li::marker { color: var(--accent); }
 
 .block { margin-top: clamp(80px, 10vw, 130px); }
 .log a {
@@ -73,8 +73,8 @@
   transition: color 0.2s, border-color 0.2s;
 }
 .log a:last-child { border-bottom: 1px solid var(--line); }
-.log a:hover { border-top-color: var(--sun); color: var(--sun); }
-.log b { font: 600 1.3rem/1 var(--f-display); }
+.log a:hover { border-top-color: var(--accent); color: var(--accent); }
+.log b { font: 700 1.4rem/1 var(--f-display); letter-spacing: 0.03em; }
 .log span { color: var(--haze); }
 .log code { color: var(--haze); font: 400 0.88rem var(--f-data); }
 
@@ -85,7 +85,7 @@
   color: var(--mist); font-size: 0.92rem; text-decoration: none;
   transition: border-color 0.2s, color 0.2s;
 }
-.who a:hover { border-color: var(--sun); color: var(--cloud); }
+.who a:hover { border-color: var(--accent); color: var(--cloud); }
 
 @media (max-width: 860px) {
   .post summary, .post__row { grid-template-columns: 1fr 44px; gap: 6px 16px; }

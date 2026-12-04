@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript with [GSAP](https://gsap.com) (ScrollTrigger, Spl
 ## Structure
 
 ```
-index.html            home: hero HUD, flights, world layers, v1.2.0, hangar, download
+index.html            home: hero HUD, flights, world layers, v1.2.0, download
 news.html             /news: release notes, release log, contributors
 404.html              page not found (served by Vercel for unknown routes)
 css/
@@ -16,12 +16,11 @@ css/
   news.css            news page
 js/
   core.js             Lenis and GSAP setup, in-page links, nav and menu
-  home.js             hero HUD, pinned flights, data layer lens, hangar picker, downloads
+  home.js             hero HUD, pinned flights, data layer lens, downloads
   news.js             news entrance, animated release notes
   vendor/             gsap 3.15.1, ScrollTrigger, SplitText, lenis 1.3.30
 assets/
   img/                photos as AVIF, WebP and JPEG at 960px and full size, og.jpg
-  aircraft/           hangar renders, one per aircraft
   icons/              favicon.svg, apple-touch-icon, manifest icons
 archive/              the original single-file build (not deployed)
 vercel.json           clean URLs (/news), caching and security headers
