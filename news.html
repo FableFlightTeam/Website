@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="news">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>News | FableFlight</title>
+<meta name="description" content="Release notes from FableFlight, the open-source flight simulator written in Rust. v1.2.0 brings career mode, VR, voiced ATC, a living world and four new aircraft.">
+<link rel="canonical" href="https://fableflight.vercel.app/news">
+<meta name="theme-color" content="#0e0d0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FableFlight">
+<meta property="og:title" content="News | FableFlight">
+<meta property="og:description" content="v1.2.0 is out: career mode, OpenXR VR, a rewritten flight model, voiced ATC, a living world and four new aircraft.">
+<meta property="og:url" content="https://fableflight.vercel.app/news">
+<meta property="og:image" content="https://fableflight.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>!function(h){h.classList.remove("no-js");h.classList.add("js");matchMedia("(prefers-reduced-motion: reduce)").matches||h.classList.add("motion")}(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&family=B612:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/news.css">
+<script defer src="/js/vendor/gsap.min.js"></script>
+<script defer src="/js/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/js/vendor/SplitText.min.js"></script>
+<script defer src="/js/vendor/lenis.min.js"></script>
+<script defer src="/js/core.js"></script>
+<script defer src="/js/news.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="FableFlight home"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="#f2f1ee"/><path d="M9 26l7-7 7 7z" fill="#efb582"/></svg>FableFlight</a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li><a href="/#flights">Flights</a></li>
+      <li><a href="/#world">World</a></li>
+      <li><a href="/#hangar">Aircraft</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/news" aria-current="page">News</a></li>
+    </ul>
+  </nav>
+  <div class="nav__end">
+    <a class="btn btn--light btn--sm" href="https://github.com/FableFlightTeam/FableFlight">GitHub</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="/#flights">Flights</a></li>
+      <li><a href="/#world">World</a></li>
+      <li><a href="/#hangar">Aircraft</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/news" aria-current="page">News</a></li>
+    </ul>
+  </nav>
+  <div class="menu__foot"><span>Open source, written in Rust.</span><a class="btn btn--light btn--sm" href="https://github.com/FableFlightTeam/FableFlight">GitHub</a></div>
+</div>
+
+<main id="main" class="news">
+  <header class="news-hero wrap">
+    <h1 class="news-hero__title">News</h1>
+    <p class="lead">Release notes and development updates from FableFlight, tracked from the GitHub repository.</p>
+    <p class="news-hero__meta">Latest release <a href="#v1-2-0">v1.2.0</a>, December 3, 2026. <a href="/#download">Download it</a></p>
+  </header>
+
+  <div class="wrap">
+    <article class="feat" aria-labelledby="feat-title">
+      <div class="feat__media"><picture>
+        <source type="image/avif" srcset="/assets/img/forest-dusk-960.avif 960w, /assets/img/forest-dusk.avif 1600w" sizes="(max-width: 1400px) 100vw, 1320px">
+        <source type="image/webp" srcset="/assets/img/forest-dusk-960.webp 960w, /assets/img/forest-dusk.webp 1600w" sizes="(max-width: 1400px) 100vw, 1320px">
+        <img src="/assets/img/forest-dusk.jpg" srcset="/assets/img/forest-dusk-960.jpg 960w, /assets/img/forest-dusk.jpg 1600w" sizes="(max-width: 1400px) 100vw, 1320px" width="1600" height="900" alt="A Cessna over forest at dusk" decoding="async">
+      </picture></div>
+      <div class="feat__body">
+        <h2 id="feat-title">v1.2.0: career mode, VR, a living world and voiced ATC</h2>
+        <p class="feat__meta"><time datetime="2026-12-03">December 3, 2026</time> · 52 pull requests · 8 contributors</p>
+        <p>A career mode, OpenXR VR, a rewritten flight model, air traffic control you can talk to, a living world with traffic, wildlife and seasons, and four new aircraft.</p>
+        <div class="btn-row">
+          <a class="btn btn--light" href="/#download">Download v1.2.0</a>
+          <a class="btn btn--ghost" href="https://github.com/FableFlightTeam/FableFlight/releases/tag/v1.2.0">Release on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="posts" aria-labelledby="posts-title">
+      <h2 class="block__title" id="posts-title">Release notes</h2>
+
+      <details class="post" id="v1-2-0" open>
+        <summary>
+          <time datetime="2026-12-03">Dec 3, 2026</time>
+          <span class="post__head"><span class="post__title">v1.2.0: career mode, VR and a living world</span><span class="post__sub">52 pull requests merged since v1.1.1.</span></span>
+          <span class="post__toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="post__body">
+          <ul>
+            <li>Career mode, gamepad play, a reworked UI, Discord and head tracking, and a performance pass.</li>
+            <li>Landing challenges, a flight log and a pilot logbook with graded landings.</li>
+            <li>Physics: surface-element aerodynamics, ground handling and turbulence on every strip, plus wind turbulence.</li>
+            <li>ATC: a VHF radio filter, Kokoro voices, controllers that talk you through the flight, push-to-talk and the day’s real atmosphere.</li>
+            <li>New aircraft: the Airbus A320neo, with a clickable flight deck, a cabin and six fictional paint schemes, the Airbus A350-900, the Lockheed C-130H Hercules and the Beechcraft A36 Bonanza. The DR 400 was reshaped from a three-view and photos, the 747’s body and flight deck windows were redrawn from Boeing drawings, and every cockpit had a realism pass.</li>
+            <li>A living world: moving traffic, wildlife, seasons and everyday life.</li>
+            <li>Scenery: OpenStreetMap power lines, wind turbines, hot-air balloons, hand-made Antwerp airport scenery, and water with its own colour, coastlines fitted to the photo and harbours.</li>
+            <li>Skies: physically based contrails with wake vortices, light from the cloud deck below and shadows on the clouds and the ground, heat haze behind jet engines, and rainbows in sunlit rain shafts.</li>
+            <li>VR: OpenXR support with a settings section, comfort options, headset frame timing, depth and menu layers, and the shader compile progress shown in the headset.</li>
+            <li>Maps and controls: a full-size map, an in-flight VFR map with airports and radio beacons, flight plans with procedures, a mouse yoke, controls search, adjustable gamepad dead zones and invert settings for the cockpit and outside views.</li>
+            <li>Also: full screen, a new loading screen, start heights up to 60,000 ft, scripted camera moves for trailers, dynamic graphics quality that holds a target frame rate, shader cache fixes, multiplayer on by default, an “Always topple buildings” setting, procedural menu music, relay 0.6.0 and an Asahi Vulkan crash fix.</li>
+          </ul>
+        </div>
+      </details>
+
+      <article class="post post--static" id="v1-1-1">
+        <div class="post__row">
+          <time datetime="2026-11-22">Nov 22, 2026</time>
+          <span class="post__head"><h3 class="post__title">v1.1.1: fly the menu with a gamepad</h3><span class="post__sub">The flight menu ring now works with a gamepad.</span></span>
+        </div>
+      </article>
+
+      <details class="post" id="v1-1-0">
+        <summary>
+          <time datetime="2026-11-22">Nov 22, 2026</time>
+          <span class="post__head"><span class="post__title">v1.1.0: snow, birds and speed</span><span class="post__sub">The biggest update since launch, with 27 changes from six contributors.</span></span>
+          <span class="post__toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="post__body">
+          <ul>
+            <li>Snow on the ground from today’s real snow cover, with falling snow and blizzards.</li>
+            <li>Birds: five species by place, season and hour, and bird strikes.</li>
+            <li>New Gulfstream G650, a rear camera aligned to the aircraft and a Korean interface.</li>
+            <li>Upscaling options (bilinear, FSR 1, FSR 3.1, FSR 4.1), a Very Low preset and other low-end graphics options.</li>
+            <li>Lighting, sky, water, terrain and trees now cost 2 to 7 times less GPU time without visual loss.</li>
+            <li>Buildings get one structure per tower, realistic walls, cities at night and crashes that plough into the building before going up.</li>
+            <li>Better storm clouds, cloud shadow fixes, an improved Cessna cockpit and liveries, and the new fableflight-launcher.</li>
+            <li>Continuous integration now builds on all three platforms and checks every aircraft.</li>
+          </ul>
+        </div>
+      </details>
+
+      <article class="post post--static" id="v1-0-1">
+        <div class="post__row">
+          <time datetime="2026-11-18">Nov 18, 2026</time>
+          <span class="post__head"><h3 class="post__title">v1.0.1: high-speed crashes explode</h3><span class="post__sub">A single fix: crashes at high speed now blow up as they should.</span></span>
+        </div>
+      </article>
+
+      <details class="post" id="v1-0-0">
+        <summary>
+          <time datetime="2026-11-18">Nov 18, 2026</time>
+          <span class="post__head"><span class="post__title">v1.0.0: the first release</span><span class="post__sub">Open-world flight, built by a dozen contributors.</span></span>
+          <span class="post__toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="post__body">
+          <ul>
+            <li>Live air traffic, real weather and real time.</li>
+            <li>Radio navigation with VOR, ILS, NDB/ADF and DME, plus an autopilot for every aircraft.</li>
+            <li>Fuel, engine start, electrics, failures, and mass and balance.</li>
+            <li>Clickable cockpits, joystick, throttle and pedal support, and a gamepad layout you can rebind.</li>
+            <li>Multiplayer through a network of relays, and an MCP server for an AI copilot.</li>
+            <li>New aircraft: F/A-18C Hornet, F-4E, F-22A, Concorde, Starship, Robin DR 400 and a downloader for more.</li>
+            <li>Water FFT, night and storm clouds, new road surfaces and crash physics, and a French translation.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="block" aria-labelledby="log-title">
+      <h2 class="block__title" id="log-title">Release log</h2>
+      <div class="log">
+        <a href="https://github.com/FableFlightTeam/FableFlight/releases/tag/v1.2.0"><b>v1.2.0</b><span>Dec 3</span><code>0b273af</code></a>
+        <a href="https://github.com/FableFlightTeam/FableFlight/releases/tag/v1.1.1"><b>v1.1.1</b><span>Nov 22</span><code>9da7297</code></a>
+        <a href="https://github.com/FableFlightTeam/FableFlight/releases/tag/v1.1.0"><b>v1.1.0</b><span>Nov 22</span><code>106e8a6</code></a>
+        <a href="https://github.com/FableFlightTeam/FableFlight/releases/tag/v1.0.1"><b>v1.0.1</b><span>Nov 18</span><code>7ecde8b</code></a>
+        <a href="https://github.com/FableFlightTeam/FableFlight/releases/tag/v1.0.0"><b>v1.0.0</b><span>Nov 18</span><code>133c5c6</code></a>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="who-title">
+      <h2 class="block__title" id="who-title">Contributors</h2>
+      <ul class="who">
+        <li><a href="https://github.com/Rolandjg">Rolandjg</a></li>
+        <li><a href="https://github.com/Danux-Be">Danux-Be</a></li>
+        <li><a href="https://github.com/Atelloblue">Atelloblue</a></li>
+        <li><a href="https://github.com/Aarav2709">Aarav2709</a></li>
+        <li><a href="https://github.com/MLyte">MLyte</a></li>
+        <li><a href="https://github.com/markykim">markykim</a></li>
+        <li><a href="https://github.com/galatolofederico">galatolofederico</a></li>
+        <li><a href="https://github.com/jguerriere">jguerriere</a></li>
+        <li><a href="https://github.com/shane615">shane615</a></li>
+        <li><a href="https://github.com/SunnySkye">SunnySkye</a></li>
+        <li><a href="https://github.com/jneuveglise">jneuveglise</a></li>
+        <li><a href="https://github.com/MxtAppz">MxtAppz</a></li>
+        <li><a href="https://github.com/wisekss">wisekss</a></li>
+        <li><a href="https://github.com/KJX469">KJX469</a></li>
+        <li><a href="https://github.com/gitbensons">gitbensons</a></li>
+        <li><a href="https://github.com/1800alex">1800alex</a></li>
+        <li><a href="https://github.com/benjamin-von-mossner">benjamin-von-mossner</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__top">
+    <h2 class="h2">Cleared for takeoff.</h2>
+    <div class="btn-row">
+      <a class="btn btn--light" href="/#download">Download v1.2.0</a>
+      <a class="btn btn--ghost" href="/">Back to the hangar</a>
+    </div>
+  </div>
+  <div class="wrap foot__mark" aria-hidden="true">Fable<b>Flight</b></div>
+  <div class="wrap foot__bottom">
+    <p>FableFlight was created by Claude Fable 5.2 and Opus 5.5. Imagery © Airbus. Elevation: Mapzen and AWS Terrain Tiles. Buildings, roads, land cover and water © OpenStreetMap contributors, OpenFreeMap and OpenMapTiles. Night lights: NASA Black Marble.</p>
+    <ul class="foot__links">
+      <li><a href="https://github.com/FableFlightTeam/FableFlight">GitHub</a></li>
+      <li><a href="/">Home</a></li>
+      <li><button type="button" data-top>Back to top</button></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

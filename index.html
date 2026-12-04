@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FableFlight: fly the real world</title>
+<meta name="description" content="FableFlight is an open-source, open-world flight simulator written in pure Rust, with real-world terrain, living skies and fourteen aircraft from a Robin DR 400 to Starship. v1.2.0 is out now.">
+<link rel="canonical" href="https://fableflight.vercel.app/">
+<meta name="theme-color" content="#0e0d0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FableFlight">
+<meta property="og:title" content="FableFlight: fly the real world">
+<meta property="og:description" content="An open-source flight simulator written in pure Rust. v1.2.0 adds career mode, VR, voiced ATC and four new aircraft.">
+<meta property="og:url" content="https://fableflight.vercel.app/">
+<meta property="og:image" content="https://fableflight.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>!function(h){h.classList.remove("no-js");h.classList.add("js");matchMedia("(prefers-reduced-motion: reduce)").matches||h.classList.add("motion")}(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&family=B612:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/img/raptor-sunset-960.avif 960w, /assets/img/raptor-sunset.avif 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/home.css">
+<script defer src="/js/vendor/gsap.min.js"></script>
+<script defer src="/js/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/js/vendor/SplitText.min.js"></script>
+<script defer src="/js/vendor/lenis.min.js"></script>
+<script defer src="/js/core.js"></script>
+<script defer src="/js/home.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FableFlight","applicationCategory":"GameApplication","operatingSystem":"Windows, macOS, Linux","description":"An open-source, open-world flight simulator written in pure Rust.","url":"https://fableflight.vercel.app/","isAccessibleForFree":true,"softwareVersion":"1.2.0","downloadUrl":"https://github.com/FableFlightTeam/FableFlight/releases/tag/v1.2.0","sameAs":"https://github.com/FableFlightTeam/FableFlight"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="FableFlight home"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 20 16 6l14 14h-5l-9-9-9 9z" fill="#f2f1ee"/><path d="M9 26l7-7 7 7z" fill="#efb582"/></svg>FableFlight</a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li><a href="/#flights">Flights</a></li>
+      <li><a href="/#world">World</a></li>
+      <li><a href="/#hangar">Aircraft</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/news">News</a></li>
+    </ul>
+  </nav>
+  <div class="nav__end">
+    <a class="btn btn--light btn--sm" href="https://github.com/FableFlightTeam/FableFlight">GitHub</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="/#flights">Flights</a></li>
+      <li><a href="/#world">World</a></li>
+      <li><a href="/#hangar">Aircraft</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/news">News</a></li>
+    </ul>
+  </nav>
+  <div class="menu__foot"><span>Open source, written in Rust.</span><a class="btn btn--light btn--sm" href="https://github.com/FableFlightTeam/FableFlight">GitHub</a></div>
+</div>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__media">
+      <picture>
+        <source type="image/avif" srcset="/assets/img/raptor-sunset-960.avif 960w, /assets/img/raptor-sunset.avif 1920w" sizes="100vw">
+        <source type="image/webp" srcset="/assets/img/raptor-sunset-960.webp 960w, /assets/img/raptor-sunset.webp 1920w" sizes="100vw">
+        <img class="hero__img" src="/assets/img/raptor-sunset.jpg" srcset="/assets/img/raptor-sunset-960.jpg 960w, /assets/img/raptor-sunset.jpg 1920w" sizes="100vw" width="1920" height="1056" alt="An F-22 Raptor banking over forest and lakes under a sunset sky" fetchpriority="high">
+      </picture>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <div class="hud__tape"><div class="hud__track"></div><i class="hud__caret"></i></div>
+      <svg class="hud__ladder" viewBox="-200 -150 400 300" fill="none" stroke="currentColor" stroke-width="1">
+        <defs><clipPath id="ladder-clip"><rect x="-170" y="-110" width="340" height="220"/></clipPath></defs>
+        <g clip-path="url(#ladder-clip)"><g class="hud__pitch"></g></g>
+        <g class="hud__bank"><path d="M-92.5 -120.7 A 152 152 0 0 1 92.5 -120.7" opacity=".55"/></g>
+        <path class="sun" d="M0 -152 l-6 -10 h12 z" stroke-width="1.2"/>
+        <g class="sun" stroke-width="1.4"><circle r="7"/><path d="M-26 0h19M7 0h19M0 -7v-10"/></g>
+        <path d="M-60 0h-14M60 0h14" opacity=".7"/>
+      </svg>
+      <dl class="readout">
+        <div><dt>Heading</dt><dd><span data-hud="hdg">274</span>°</dd></div>
+        <div><dt>Altitude</dt><dd><span data-hud="alt">11,800</span> ft</dd></div>
+        <div><dt>Speed</dt><dd><span data-hud="spd">312</span> kt</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__content wrap">
+      <h1 class="hero__title" id="hero-title"><span class="line">Fly the</span><span class="line">real world.</span></h1>
+      <div class="hero__foot" data-hero-foot>
+        <p>FableFlight is an open-source flight simulator written in pure Rust, with real-world terrain, living skies and aircraft from bush planes to jets.</p>
+        <div>
+          <div class="btn-row">
+            <a class="btn btn--light" href="#download" data-download><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1v10M2.5 6.5 7 11l4.5-4.5M1.5 13h11"/></svg><span><span data-download-label>Download v1.2.0</span><small data-download-meta>Windows, macOS and Linux</small></span></a>
+            <a class="btn btn--ghost" href="https://github.com/FableFlightTeam/FableFlight">Get the source</a>
+          </div>
+          <p class="hero__note"><a href="/news">New in v1.2.0: career mode, VR and voiced ATC</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flights" id="flights" aria-label="Four flights">
+    <div class="flights__stage">
+      <article class="scene">
+        <div class="scene__media"><picture>
+          <source type="image/avif" srcset="/assets/img/alps-cessna-960.avif 960w, /assets/img/alps-cessna.avif 1600w" sizes="100vw">
+          <source type="image/webp" srcset="/assets/img/alps-cessna-960.webp 960w, /assets/img/alps-cessna.webp 1600w" sizes="100vw">
+          <img src="/assets/img/alps-cessna.jpg" srcset="/assets/img/alps-cessna-960.jpg 960w, /assets/img/alps-cessna.jpg 1600w" sizes="100vw" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 60%" alt="A Cessna 172RG flying toward a snow-covered Alpine massif">
+        </picture></div>
+        <div class="scene__cap">
+          <h2>Cessna 172RG</h2>
+          <p><span>Midday, the Alps.</span> Glaciers, switchbacks and a valley town, built from real elevation and imagery.</p>
+        </div>
+      </article>
+      <article class="scene">
+        <div class="scene__media"><picture>
+          <source type="image/avif" srcset="/assets/img/g650-clouds-960.avif 960w, /assets/img/g650-clouds.avif 1587w" sizes="100vw">
+          <source type="image/webp" srcset="/assets/img/g650-clouds-960.webp 960w, /assets/img/g650-clouds.webp 1587w" sizes="100vw">
+          <img src="/assets/img/g650-clouds.jpg" srcset="/assets/img/g650-clouds-960.jpg 960w, /assets/img/g650-clouds.jpg 1587w" sizes="100vw" width="1587" height="821" loading="lazy" decoding="async" alt="A Gulfstream G650 above lenticular clouds and snowy peaks">
+        </picture></div>
+        <div class="scene__cap">
+          <h2>Gulfstream G650</h2>
+          <p><span>Cruise altitude, mountain range.</span> Lenticular clouds stack over the ridgeline as the jet slips through the cloud layer.</p>
+        </div>
+      </article>
+      <article class="scene">
+        <div class="scene__media"><picture>
+          <source type="image/avif" srcset="/assets/img/forest-dusk-960.avif 960w, /assets/img/forest-dusk.avif 1600w" sizes="100vw">
+          <source type="image/webp" srcset="/assets/img/forest-dusk-960.webp 960w, /assets/img/forest-dusk.webp 1600w" sizes="100vw">
+          <img src="/assets/img/forest-dusk.jpg" srcset="/assets/img/forest-dusk-960.jpg 960w, /assets/img/forest-dusk.jpg 1600w" sizes="100vw" width="1600" height="900" loading="lazy" decoding="async" style="object-position:60% 50%" alt="A Cessna banking over dark forest at dusk">
+        </picture></div>
+        <div class="scene__cap">
+          <h2>Cessna</h2>
+          <p><span>Dusk, dense forest.</span> Low fog drifts across the canopy in the last light of the day.</p>
+        </div>
+      </article>
+      <article class="scene">
+        <div class="scene__media"><picture>
+          <source type="image/avif" srcset="/assets/img/raptor-sunset-960.avif 960w, /assets/img/raptor-sunset.avif 1920w" sizes="100vw">
+          <source type="image/webp" srcset="/assets/img/raptor-sunset-960.webp 960w, /assets/img/raptor-sunset.webp 1920w" sizes="100vw">
+          <img src="/assets/img/raptor-sunset.jpg" srcset="/assets/img/raptor-sunset-960.jpg 960w, /assets/img/raptor-sunset.jpg 1920w" sizes="100vw" width="1920" height="1056" loading="lazy" decoding="async" alt="An F-22 Raptor over lowlands under a sunset sky">
+        </picture></div>
+        <div class="scene__cap">
+          <h2>F-22 Raptor</h2>
+          <p><span>Sunset, open lowlands.</span> Sunlight breaks through a broken cloud deck over fields, lakes and roads.</p>
+        </div>
+      </article>
+
+      <div class="flights__ui">
+        <p class="flights__count" aria-hidden="true">
+          <span class="flights__digits"><span class="flights__digits-col"><span>1</span><span>2</span><span>3</span><span>4</span></span></span> of 4
+        </p>
+        <div class="rail" role="group" aria-label="Jump to a flight">
+          <button type="button" aria-current="step">Alps</button>
+          <button type="button">Clouds</button>
+          <button type="button">Forest</button>
+          <button type="button">Sunset</button>
+        </div>
+        <div class="flights__progress" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="world" id="world" aria-labelledby="world-title">
+    <div class="wrap world__intro">
+      <h2 class="h2" id="world-title">The world is the real one.</h2>
+      <p class="world__statement">FableFlight streams the planet from open and commercial data, then lights it with a sky that changes by the minute.</p>
+    </div>
+
+    <div class="wrap layers">
+      <div class="layers__frame">
+        <figure class="lens" data-mode="terrain">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/g650-clouds-960.avif 960w, /assets/img/g650-clouds.avif 1587w" sizes="(max-width: 900px) 100vw, 45vw">
+            <source type="image/webp" srcset="/assets/img/g650-clouds-960.webp 960w, /assets/img/g650-clouds.webp 1587w" sizes="(max-width: 900px) 100vw, 45vw">
+            <img src="/assets/img/g650-clouds.jpg" srcset="/assets/img/g650-clouds-960.jpg 960w, /assets/img/g650-clouds.jpg 1587w" sizes="(max-width: 900px) 100vw, 45vw" width="1587" height="821" loading="lazy" decoding="async" alt="A Gulfstream G650 beside snowy mountain peaks above the cloud deck">
+          </picture>
+          <div class="fx fx--terrain" aria-hidden="true"></div>
+          <div class="fx fx--tiles" aria-hidden="true"></div>
+          <div class="fx fx--roads" aria-hidden="true"></div>
+          <div class="fx fx--night" aria-hidden="true"></div>
+          <div class="fx fx--skies" aria-hidden="true"></div>
+          <div class="fx fx--weather" aria-hidden="true"></div>
+          <figcaption class="lens__hud">
+            <span class="lens__name">Terrain</span>
+            <span class="lens__src">Mapzen · AWS Terrain Tiles</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <ol class="layers__list">
+        <li class="layer" data-mode="terrain" data-src="Mapzen · AWS Terrain Tiles">
+          <h3>Terrain</h3>
+          <p><em>Mapzen and AWS Terrain Tiles</em> give every ridge, glacier and valley its true shape.</p>
+        </li>
+        <li class="layer" data-mode="imagery" data-src="© Airbus">
+          <h3>Imagery</h3>
+          <p>Satellite imagery from <em>Airbus</em> is draped over the terrain.</p>
+        </li>
+        <li class="layer" data-mode="roads" data-src="© OpenStreetMap contributors">
+          <h3>Roads and buildings</h3>
+          <p>Buildings, roads, land cover and water come from <em>OpenStreetMap contributors</em>.</p>
+        </li>
+        <li class="layer" data-mode="night" data-src="NASA Black Marble">
+          <h3>Night</h3>
+          <p>City glow is drawn from <em>NASA Black Marble</em> night lights.</p>
+        </li>
+        <li class="layer" data-mode="skies" data-src="Volumetric clouds">
+          <h3>Skies</h3>
+          <p>Clouds have real volume, from lenticular caps to golden sunset decks.</p>
+        </li>
+        <li class="layer" data-mode="weather" data-src="Live weather · live traffic">
+          <h3>Weather and traffic</h3>
+          <p>Real weather, the real time of day and <em>live air traffic</em>, plus snow cover and blizzards.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="release" id="release" aria-labelledby="release-title">
+    <div class="wrap">
+      <div class="release__head">
+        <h2 class="h2" id="release-title">New in v1.2.0.</h2>
+        <p class="lead">Released on December 3, 2026, with 52 pull requests from eight contributors.</p>
+      </div>
+      <ul class="release__list">
+        <li><b>468,000</b> wind turbines, every one OpenStreetMap knows, turning with the day’s wind.</li>
+        <li>Power lines from <b>2.8 million</b> mapped ways. The wires hang as real catenaries, and flying into one is a crash.</li>
+        <li>Air traffic control you can <b>talk to</b>. Hold push-to-talk and a controller answers in a synthesised voice.</li>
+        <li>A <b>career mode</b> with licences, lessons and checkrides.</li>
+        <li><b>VR</b> through OpenXR, with floating menus and a laser pointer.</li>
+        <li>A <b>living world</b>: moving traffic, wildlife, seasons and everyday life.</li>
+        <li>Hot-air balloons at <b>13</b> launch sites, from Cappadocia to Albuquerque, lifting off around sunrise in calm air.</li>
+        <li>A flight model built from <b>surface elements</b>, with turbulence on every strip.</li>
+        <li>Four new aircraft: the <b>A320neo</b>, <b>A350-900</b>, <b>C-130H</b> and <b>Bonanza</b>.</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn--light" href="/news">Read the release notes</a>
+        <a class="btn btn--ghost" href="https://github.com/FableFlightTeam/FableFlight/compare/v1.1.1...v1.2.0">Full changelog on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hangar" id="hangar" aria-labelledby="hangar-title">
+    <div class="wrap">
+      <div class="hangar__head">
+        <h2 class="h2" id="hangar-title">Pick an aircraft.</h2>
+        <p class="lead">Fourteen in the hangar, from a Robin DR 400 to Starship.</p>
+      </div>
+
+      <div class="picker">
+        <figure class="stage" aria-live="polite">
+          <div class="stage__plane"><img src="/assets/aircraft/c172.webp" width="680" height="392" alt="" data-stage-img></div>
+          <figcaption class="stage__info">
+            <h3 class="stage__name" data-stage-name>Cessna 172RG</h3>
+            <p class="stage__meta"><span data-stage-cat>Light aircraft</span><span data-stage-note>Improved cockpit and liveries in v1.1.0.</span></p>
+          </figcaption>
+        </figure>
+
+        <div class="roster" role="radiogroup" aria-label="Aircraft">
+          <div class="roster__group">
+            <h3>Light aircraft</h3>
+            <button type="button" role="radio" aria-checked="true" data-ac="c172" data-note="Improved cockpit and liveries in v1.1.0.">Cessna 172RG</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="dr400" data-note="Shape matched to a three-view and photos in v1.2.0.">Robin DR 400</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="bonanza" data-note="New in v1.2.0." data-new>Beechcraft A36 Bonanza</button>
+          </div>
+          <div class="roster__group">
+            <h3>Business</h3>
+            <button type="button" role="radio" aria-checked="false" data-ac="g650" data-note="Added in v1.1.0.">Gulfstream G650</button>
+          </div>
+          <div class="roster__group">
+            <h3>Airliners</h3>
+            <button type="button" role="radio" aria-checked="false" data-ac="a320" data-note="New in v1.2.0, with a clickable flight deck, a cabin and six fictional paint schemes." data-new>Airbus A320neo</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="a350" data-note="New in v1.2.0." data-new>Airbus A350-900</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="747" data-note="Outer body and flight deck windows drawn from Boeing drawings.">Boeing 747</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="concorde" data-note="In the hangar since v1.0.0.">Concorde</button>
+          </div>
+          <div class="roster__group">
+            <h3>Military</h3>
+            <button type="button" role="radio" aria-checked="false" data-ac="c130" data-note="New in v1.2.0." data-new>Lockheed C-130H Hercules</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="f22" data-note="In the hangar since v1.0.0.">F-22A Raptor</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="fa18" data-note="In the hangar since v1.0.0.">F/A-18C Hornet</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="f4" data-note="In the hangar since v1.0.0.">F-4E Phantom II</button>
+            <button type="button" role="radio" aria-checked="false" data-ac="sr71" data-note="">SR-71 Blackbird</button>
+          </div>
+          <div class="roster__group">
+            <h3>Spacecraft</h3>
+            <button type="button" role="radio" aria-checked="false" data-ac="starship" data-note="In the hangar since v1.0.0.">Starship</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download" aria-labelledby="download-title">
+    <div class="wrap download__grid">
+      <div>
+        <h2 class="h2" id="download-title">Download it, or build it.</h2>
+        <p class="lead">Grab v1.2.0, unpack it and run <code>fableflight-launcher</code>. On Windows, the installer sets it up for your user, with no admin rights needed.</p>
+        <ul class="files" aria-label="FableFlight v1.2.0 downloads">
+          <li data-os="windows" data-arch="x86_64" data-primary><a href="https://github.com/FableFlightTeam/FableFlight/releases/download/v1.2.0/fableflight-v1.2.0-windows-x86_64-setup.exe"><b>Windows</b><span>x86-64 installer, .exe</span><span class="tnum">119 MB</span></a></li>
+          <li data-os="windows" data-arch="x86_64"><a href="https://github.com/FableFlightTeam/FableFlight/releases/download/v1.2.0/fableflight-v1.2.0-windows-x86_64.zip"><b>Windows</b><span>x86-64, .zip</span><span class="tnum">131 MB</span></a></li>
+          <li data-os="windows" data-arch="arm64"><a href="https://github.com/FableFlightTeam/FableFlight/releases/download/v1.2.0/fableflight-v1.2.0-windows-arm64.zip"><b>Windows</b><span>ARM64, .zip</span><span class="tnum">112 MB</span></a></li>
+          <li data-os="mac" data-arch="arm64" data-primary><a href="https://github.com/FableFlightTeam/FableFlight/releases/download/v1.2.0/fableflight-v1.2.0-macos-arm64.tar.gz"><b>macOS</b><span>Apple silicon, .tar.gz</span><span class="tnum">112 MB</span></a></li>
+          <li data-os="mac" data-arch="x86_64"><a href="https://github.com/FableFlightTeam/FableFlight/releases/download/v1.2.0/fableflight-v1.2.0-macos-x86_64.tar.gz"><b>macOS</b><span>Intel, .tar.gz</span><span class="tnum">113 MB</span></a></li>
+          <li data-os="linux" data-arch="x86_64" data-primary><a href="https://github.com/FableFlightTeam/FableFlight/releases/download/v1.2.0/fableflight-v1.2.0-linux-x86_64.tar.gz"><b>Linux</b><span>x86-64, .tar.gz</span><span class="tnum">117 MB</span></a></li>
+          <li data-os="linux" data-arch="arm64"><a href="https://github.com/FableFlightTeam/FableFlight/releases/download/v1.2.0/fableflight-v1.2.0-linux-arm64.tar.gz"><b>Linux</b><span>ARM64, .tar.gz</span><span class="tnum">116 MB</span></a></li>
+        </ul>
+        <p class="files__note"><a href="https://github.com/FableFlightTeam/FableFlight/releases/download/v1.2.0/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/FableFlightTeam/FableFlight/releases">All releases</a></p>
+      </div>
+
+      <div class="build">
+        <h3>Build from source</h3>
+        <p>You need Rust 1.85 or newer.</p>
+        <div class="term">
+          <div class="term__bar"><span>Terminal</span><button type="button" id="copy">Copy</button></div>
+<pre id="cmd">git clone https://github.com/FableFlightTeam/FableFlight
+cd FableFlight
+cargo run --release</pre>
+          <p class="sr-only" id="copy-status" aria-live="polite"></p>
+        </div>
+        <p class="build__help">Help with flight realism, graphics, optimization, UI and plane models is especially welcome. <a href="https://github.com/FableFlightTeam/FableFlight">Contribute on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__top">
+    <h2 class="h2">Cleared for takeoff.</h2>
+    <div class="btn-row">
+      <a class="btn btn--light" href="#download">Download v1.2.0</a>
+      <a class="btn btn--ghost" href="/news">Read the news</a>
+    </div>
+  </div>
+  <div class="wrap foot__mark" aria-hidden="true">Fable<b>Flight</b></div>
+  <div class="wrap foot__bottom">
+    <p>FableFlight was created by Claude Fable 5.2 and Opus 5.5. Imagery © Airbus. Elevation: Mapzen and AWS Terrain Tiles. Buildings, roads, land cover and water © OpenStreetMap contributors, OpenFreeMap and OpenMapTiles. Night lights: NASA Black Marble.</p>
+    <ul class="foot__links">
+      <li><a href="https://github.com/FableFlightTeam/FableFlight">GitHub</a></li>
+      <li><a href="/news">News</a></li>
+      <li><button type="button" data-top>Back to top</button></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
