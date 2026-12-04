@@ -197,8 +197,9 @@ html.lenis, html.lenis body { height: auto; }
   color: var(--haze); font-size: 0.84rem;
 }
 .foot__bottom p { max-width: 70ch; }
+.credits { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-self: start; }
 .credit {
-  display: inline-flex; align-items: center; gap: 12px; justify-self: start;
+  display: inline-flex; align-items: center; gap: 12px;
   min-height: 52px; padding: 0 22px 0 16px;
   border: 1px solid var(--accent); border-radius: 999px;
   color: var(--cloud); font-size: 1rem; text-decoration: none; white-space: nowrap;
@@ -208,6 +209,12 @@ html.lenis, html.lenis body { height: auto; }
 .credit b { color: var(--accent); font-weight: 600; transition: color 0.25s; }
 .credit:hover { background: var(--accent); color: var(--on-accent); }
 .credit:hover b { color: inherit; }
+.credit--minor { min-height: 44px; padding: 0 18px 0 14px; gap: 10px; border-color: var(--line-strong); font-size: 0.9rem; }
+.credit--minor svg { width: 20px; height: 20px; }
+.credit--minor b { color: var(--cloud); }
+.credit--minor span { color: var(--haze); transition: color 0.25s; }
+.credit--minor:hover { background: var(--raised); color: var(--cloud); border-color: var(--cloud); }
+.credit--minor:hover span { color: var(--mist); }
 .foot__links { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
 .foot__links a, .foot__links button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0;
